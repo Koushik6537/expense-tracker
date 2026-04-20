@@ -1,0 +1,139 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <style media="screen">
+body{
+  margin:0;
+  padding:0;
+  font-family:sans-serif;
+  background-image: url("https://images.pexels.com/photos/1631677/pexels-photo-1631677.jpeg?auto=compress&cs=tinysrgb&w=600");
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+}
+.center,.content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.content{
+  opacity: 20;
+  visibility:hidden;  
+
+  width: 400px;
+  height: auto;
+
+  background: rgba(66, 65, 65, 0.66);
+  padding: 30px 35px 40px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  box-shadow: -6px -6px 10px rgba(35, 30, 30, 0.8),
+               6px 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+#times{
+  position:absolute;
+  right:10px;
+  top:20px;
+  font-size:25px;
+  background: rgba(41, 201, 158, 0.8);
+  padding: 3px;
+  padding-left: 11px;
+  padding-right: 11px;
+  border-radius: 50%;
+
+  box-shadow: -4px -4px 7px #fffdfdb7,
+              3px 3px 5px rgba(94, 104, 121, 0.24);
+  cursor:pointer;
+}
+
+
+.content{
+  opacity:1;
+  visibility:visible;
+}
+
+.text{
+  font-size: 30px;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 2px;
+}
+form{
+    margin-top: 10px;
+}
+
+::placeholder{
+    color: #272626;
+    padding-left: 10px;
+}
+
+
+button{
+  align-items: center;
+  width: 100%;
+}
+button{
+  
+  margin-top: 10px;
+  padding: 12px;
+  background: #dde1e7;
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  box-shadow: -4px -4px 7px #656464b7,
+                3px 3px 5px rgba(94, 104, 121, 0.388);
+}
+button:hover{
+	box-shadow: inset -3px -3px 7px #ffffffb0, inset 3px 3px 5px rgba(94, 104, 121, 0.692);
+}
+
+label{
+  color: white;
+}
+
+table{
+  color: white;
+}
+th{
+  height: 20px;
+}
+
+a{
+    color:white;
+}
+
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="content">
+      <div class="text">
+        SIGN UP
+      </div>
+
+    <form method="post">
+        <table>
+        <tr> <th>FULL NAME</th> <td><input type="text" id="fullname" name="name"> </td> </tr>
+        <tr> <td>Email ID</td> <th><input type="email" id="email" name="mail"></th></tr>
+        <tr> <td>Profession</td> <th><input type="text" id="profession" name="profession"></th></tr>
+        <tr> <td>Salary</td> <th><input type="number" id="salary" name="salary"></th></tr>
+        <tr> <td>Budget</td> <th><input type="number" id="budget" name="budget"></th></tr>
+        <tr> <td>Password</td> <th><input type="password" id="password" name="password"></th></tr>
+        <tr> <th colspan="2"><button formaction="/Login.html" name="submit">Submit</button></th> <th></th></tr>
+        </table>   
+    </form>
+    </div>
+  </div>
+</body>
+</html>

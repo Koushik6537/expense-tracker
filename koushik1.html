@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+  <style>
+    /* CSS for basic styling */
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      width: 400px;
+      margin: 20px auto;
+    }
+    input[type="text"], select, input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Expense Tracker</h2>
+  <label for="transactionType">Transaction Type:</label>
+  <select id="transactionType">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+  <label for="amount">Amount:</label>
+  <input type="number" id="amount" placeholder="Enter amount">
+  <label for="category">Category:</label>
+  <input type="text" id="category" placeholder="Enter category">
+  <button onclick="addTransaction()">Add Transaction</button>
+  
+  <h3>Balance: <span id="balance">₹0.00</span></h3>
+  <h3>Transactions:</h3>
+  <ul id="transactionList"></ul>
+</div>
+
+<script>
+  // JavaScript to handle transactions and update balance
+  let balance = 0;
+  const balanceElement = document.getElementById("balance");
+  const transactionList = document.getElementById("transactionList");
+
+  function addTransaction() {
+    const transactionType = document.getElementById("transactionType").value;
+    const amount = parseFloat(document.getElementById("amount").value);
+    const category = document.getElementById("category").value;
+
+    if (isNaN(amount) || amount <= 0 || category.trim() === "") {
+      alert("Please enter valid amount and category");
+      return;
+    }
+
+    const transaction = {
+      type: transactionType,
+      amount: amount,
+      category: category
+    };
+
+    // Update balance and display
+    if (transactionType === "income") {
+      balance += amount;
+    } else {
+      balance -= amount;
+    }
+    balanceElement.textContent = "$" + balance.toFixed(2);
+
+    // Add transaction to list
+    const listItem = document.createElement("li");
+    listItem.textContent = `${transactionType.toUpperCase()}: $${amount.toFixed(2)} - ${category}`;
+    transactionList.appendChild(listItem);
+  }
+</script>
+
+</body>
+</html>

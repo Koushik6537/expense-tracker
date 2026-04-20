@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dashboard design</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+<style>
+    /* Body and container styles */
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url("https://img.freepik.com/premium-photo/abstract-background-images-wallpaper-ai-generated_643360-110217.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 40%;
+      margin: 20px auto;
+      background-color: #ffffff00;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: -6px -6px 10px rgba(35, 30, 30, 0.8),
+               6px 6px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Form and input styles */
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+#transactionType{
+  color: black;
+  height: auto;
+}
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    #amount,#category{
+      width: 96.5%;
+    }
+
+    select {
+      appearance: none;
+      padding: 10px;
+    }
+
+    button {
+      background-color: #c534db;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Balance and transaction list styles */
+    h3 {
+      margin-top: 20px;
+    }
+
+    #balance {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 5px;
+      padding: 8px;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+    }
+  </style>    
+</head>
+<body>
+
+  <div class="container">
+    <h2>Budget Buddy</h2>
+    <label for="transactionType">Transaction Type:</label>
+    <select id="transactionType">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select><br><br>
+    <label for="amount">Amount:</label>
+    <input type="number" id="amount" placeholder="Enter amount">
+    <label for="category">Category:</label>
+    <input type="text" id="category" placeholder="Enter category">
+    <br>
+    <button onclick="addTransaction()">Add Transaction</button>
+    
+    <h3>Balance: <span id="balance">₹0.00</span></h3>
+    <h3>Transactions:</h3>
+    <ul id="transactionList"></ul>
+  </div>
+  <script>
+    let balance = 0;
+    const balanceElement = document.getElementById("balance");
+    const transactionList = document.getElementById("transactionList");
+
+    function addTransaction() {
+    const transactionType = document.getElementById("transactionType").value;
+    const amount = parseFloat(document.getElementById("amount").value);
+    const category = document.getElementById("category").value;
+
+    if (isNaN(amount) || amount <= 0 || category.trim() === "") {
+      alert("Please enter valid amount and category");
+      return;
+    }
+
+    const transaction = {
+      type: transactionType,
+      amount: amount,
+      category: category
+    };
+
+    // Update balance and display
+    if (transactionType == "income") {
+      balance += amount;
+    } else {
+      balance -= amount;
+    }
+    balanceElement.textContent = "₹" + balance.toFixed(2);
+
+    // Add transaction to list
+    const listItem = document.createElement("li");
+    listItem.textContent = `${transactionType.toUpperCase()}: ₹ ${amount.toFixed(2)} - ${category}`;
+    transactionList.appendChild(listItem);
+  }
+  </script>
+
+ </div>
+ </div>
+ </body>
+ </html>

@@ -1,0 +1,148 @@
+
+
+<html lang="en" >
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <link href="https://fonts.googleapis.com/css?family=Staatliches&display=swap" rel="stylesheet">
+  <style media="screen">
+body{
+  margin:0;
+  padding:0;
+  font-family:sans-serif;
+  background-image: url("https://images.pexels.com/photos/1631677/pexels-photo-1631677.jpeg?auto=compress&cs=tinysrgb&w=600");
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+img{
+  height: 100%;
+  width: 100%;
+  background-repeat: no-repeat;
+}
+
+.center,.content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.content{
+  visibility:hidden;  
+
+  width: 330px;
+  height: auto;
+
+  background-color: rgba(0,0,0,0);
+  padding: 30px 35px 40px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  box-shadow: -6px -6px 10px rgba(35, 30, 30, 0.8),
+               6px 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+#times{
+  position:absolute;
+  right:10px;
+  top:20px;
+  font-size:25px;
+  background: rgba(41, 201, 158, 0.801);
+  padding: 3px;
+  padding-left: 11px;
+  padding-right: 11px;
+  border-radius: 50%;
+
+  box-shadow: -4px -4px 7px #fffdfdb7,
+              3px 3px 5px rgba(94, 104, 121, 0.24);
+  cursor:pointer;
+}
+
+
+.content{
+  opacity:1;
+  visibility:visible;
+}
+
+.text{
+  font-size: 30px;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 2px;
+}
+form{
+  margin-top: 40px;
+
+}
+
+input{
+    display: block;
+    height: 43px;
+    width: 100%;
+    background-color: rgba(255,255,255,0.07);
+    border-radius: 3px;
+    border: none;
+
+    box-shadow: inset 2px 2px 5px #0b0a0ab7,
+              inset -5px -5px 10px #ffffff73;
+    margin-top: 8px;
+
+    font-size: 14px;
+    font-weight: 300;
+}
+::placeholder{
+    color: #fdfdfd;
+    padding-left: 10px;
+}
+button{
+  width: 100%;
+  margin-top: 35px;
+  padding: 12px;
+  background: #dde1e7;
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  box-shadow: -4px -4px 7px #656464b7,
+                3px 3px 5px rgba(94, 104, 121, 0.388);
+}
+button:hover{
+	box-shadow: inset -3px -3px 7px #ffffffb0, inset 3px 3px 5px rgba(94, 104, 121, 0.692);
+}
+
+label{
+  color: white;
+}
+
+  </style>
+</head>
+
+<body>
+
+    
+  <div class="center">
+    <div class="content">
+      <div class="text">
+        LOGIN
+      </div>
+      
+      <form action="" method="post">
+
+        <label for="username" class="username">Username</label>
+        <input type="text" placeholder="Email or Phone" id="username" name="uname">
+
+        <label for="password" class="password">Password</label>
+        <input type="password" placeholder="Password" id="password" name="password">
+
+        <button formaction="Dashboard.html" name="submit">Log In</button>
+
+      </form>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Buddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+<style>
+    /* Body and container styles */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Form and input styles */
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    select {
+      appearance: none;
+      padding: 10px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Balance and transaction list styles */
+    h3 {
+      margin-top: 20px;
+    }
+
+    #balance {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 5px;
+      padding: 8px;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .delete-btn {
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>    
+</head>
+<body>
+
+  <div class="container">
+    <h2>Budget Buddy</h2>
+    <label for="transactionType">Transaction Type:</label>
+    <select id="transactionType">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select><br><br>
+    <label for="amount">Amount:</label>
+    <input type="number" id="amount" placeholder="Enter amount">
+    <label for="category">Category:</label>
+    <input type="text" id="category" placeholder="Enter category">
+    <br>
+    <button onclick="addTransaction()">Add Transaction</button>
+    
+    <h3>Balance: <span id="balance"><br>₹0.00</span></h3>
+    <h3>Transactions:</h3>
+    <ul id="transactionList"></ul>
+  </div>
+  <script>
+    let balance = 0;
+    const balanceElement = document.getElementById("balance");
+    const transactionList = document.getElementById("transactionList");
+
+    function addTransaction() {
+      const transactionType = document.getElementById("transactionType").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+      const category = document.getElementById("category").value;
+
+      if (isNaN(amount) || amount <= 0 || category.trim() === "") {
+        alert("Please enter valid amount and category");
+        return;
+      }
+
+      const transaction = {
+        type: transactionType,
+        amount: amount,
+        category: category
+      };
+
+      // Update balance and display
+      if (transactionType === "income") {
+        balance += amount;
+      } else {
+        balance -= amount;
+      }
+      balanceElement.textContent = "₹" + balance.toFixed(2);
+
+      // Add transaction to list
+      const listItem = document.createElement("li");
+      listItem.innerHTML = `
+        <span>${transactionType.toUpperCase()}: ₹ ${amount.toFixed(2)} - ${category}</span>
+        <button class="delete-btn" onclick="deleteTransaction(this)">Delete</button>
+      `;
+      transactionList.appendChild(listItem);
+    }
+
+    function deleteTransaction(btn) {
+      const listItem = btn.parentNode;
+      const transactionInfo = listItem.querySelector("span").textContent; // Get transaction info
+      const amount = parseFloat(transactionInfo.split(":")[1].split("-")[0].trim().slice(2)); // Extract amount from the string
+      const transactionType = transactionInfo.split(":")[0].trim().toLowerCase(); // Extract transaction type
+      balance += transactionType === "income" ? -amount : amount; // Update balance
+      balanceElement.textContent = "₹" + balance.toFixed(2); // Update displayed balance
+      listItem.remove(); // Remove transaction from the list
+    }
+  </script>
+</body>
+</html>
